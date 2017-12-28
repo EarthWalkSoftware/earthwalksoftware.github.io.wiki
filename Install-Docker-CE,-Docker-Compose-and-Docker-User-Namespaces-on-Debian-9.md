@@ -1,5 +1,7 @@
 
-**Login as root (or su or sudo -s) or use sudo before restricted commands.**  
+### Login as root  
+
+Or _su_ or _sudo -s_ or use _sudo_ before restricted commands.  
 ______
 ### Install and Configure Docker
 
