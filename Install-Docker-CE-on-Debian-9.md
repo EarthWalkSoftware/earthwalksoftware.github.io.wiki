@@ -22,7 +22,7 @@ ______
 
 **5. Check proper installation:**  
 
-    docker run --name=hello hello-world
+    docker run --rm --name=hello hello-world
 
 **6. Install the docker service:**  
 
@@ -66,6 +66,9 @@ Goto the docker-compose releases page (https://github.com/docker/compose/release
 
 ______
 ### Enable user-remapping (namespace)
+
+NOTE:  
+
 
 **1. Enable the docker namespaces**  
 Create and/or edit the docker /etc/docker/daemon.json file and add the following:  
