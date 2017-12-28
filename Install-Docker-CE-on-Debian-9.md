@@ -144,25 +144,17 @@ For the examples above, the output should show owned by jay:docker and 1000:1002
 ______
 ## Resources  
 
-- [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at _Docker Docs_:  
-
-- [**Install Docker Compose**](https://docs.docker.com/compose/install/) at _Docker Docs_:  
-
-- [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujens Blog_  
-
 - [**How-to Install Docker Engine on Diabian 9 Strecth Linux**](https://linuxconfig.org/how-to-install-docker-engine-on-debian-9-stretch-linux) at _Linux Config_  
-
 - [**Docker Community Edition for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/) at Docker Docs  
-
 - [**Post Installation Steps for Linux**](https://docs.docker.com/engine/installation/linux/linux-postinstall/) at _Docker Docs_  
-
-- [**How to install docker-compose on Debian 9 (Stretch)**](https://www.howtoinstall.co/en/debian/stretch/docker-compose) at _How To Install_  
-
-- [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujen’s Blog_  
-
 - [**Blowb – 3.2. Install Docker**](http://docs.blowb.org/setup-host/docker.html) at _Blowb Docs_  
-
+----
+- [**How to install docker-compose on Debian 9 (Stretch)**](https://www.howtoinstall.co/en/debian/stretch/docker-compose) at _How To Install_  
+- [**Install Docker Compose**](https://docs.docker.com/compose/install/) at _Docker Docs_:  
+- [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at _Docker Docs_:  
+----
+- [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujens Blog_  
+----
 - [**Blowb – 3.3. Set up Dnsmasq**](http://docs.blowb.org/setup-host/dnsmasq.html) at _Blowb Docs_  
-
 - [**Overriding Docker DNS Servers**](https://blog.rendle.io/a-quick-note-on-docker-dns-resolution/) at _the codeface_  
 
