@@ -24,15 +24,13 @@ ______
 
     docker run --rm --name=hello hello-world
 
-**6. Install the docker service:**  
+**6. Setup the docker host DNS server addresses.**  
 
-    systemctl enable docker.service  
-
-**7. Setup the docker host DNS server addresses.  Edit /etc/default/docker and make the following change:**  
+Edit **/etc/default/docker** and make the following change:  
 
     DOCKER_OPTS=”--dns 8.8.8.8 --dns=8.8.4.4”  
 
-**8. Install and configure firewall.**  
+**7. Install and configure firewall.**  
 
     apt -y install firewalld  
     firewall-cmd --zone=public --permanent --add-port=1000/tcp  
@@ -40,15 +38,22 @@ ______
     firewall-cmd --zone=public --permanent --add-port=2376/tcp  
     firewall-cmd --reload  
 
-**9. Start the docker daemon:**  
+**8. Enable and start the docker service:**  
 
+    systemctl enable docker.service  
     systemctl start docker.service  
 
-**10. Reboot to install changes and automatically start the dockerd daemon.**  
+**9. Reboot to install changes and automatically start the dockerd daemon.**  
 
     reboot  
 
-**11. Docker should be available to run without sudo by any user added to the docker group.**  
+Docker should be available to run without sudo by any user added to the docker group.  
+
+If docker fails to start, check that **docker.service** is running  
+
+    systemctl status docker.service  
+
+If it is not running, repeat steps **8** and **9** at least once - sometimes, the first reboot of Debian does not always enable the service. 
 
 ______
 ### Docker-Compose
@@ -69,7 +74,7 @@ ______
 
 **After following this procedure, previously downloaded images and/or created containers will NO LONGER be available with _docker images_ or _docker ps -a_.**  They may be restored by changing the name of **/etc/docker/daemon.json** and then rebooting, at the cost of subordinate namespaces no longer being available.
 
-For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujens Blog_, is an excellent reference
+For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/), at [_Jujens Blog_](https://www.jujens.eu/), is an excellent reference.
 ______
 **1. Enable the docker namespaces**  
 Create and/or edit the docker **/etc/docker/daemon.json** file and add the following:  
@@ -82,9 +87,11 @@ NOTE: USER must be a user in the **/etc/passwd** file, but not necessarily one t
 
 **2. Reboot to install the docker namespaces option.**  
 
-**3. Configure subordinate user identifiers (/etc/subuid).**  
+**3. Configure subordinate user identifiers**  
 
-Edit the file **/etc/subuid** and add user id's to be mapped.  The format of the **/etc/subuid** file is  
+Edit the file **/etc/subuid** and add user id's to be mapped.  
+
+The format of the **/etc/subuid** file is  
 
     user-name:user-id:count  
 
@@ -93,9 +100,11 @@ For example,
     jay:1000:1  
     jay:100000:65536  
 
-**4. Configure subordinate group identifiers (/etc/subgid).**  
+**4. Configure subordinate group identifiers**  
 
-Edit the file **/etc/subgid** and add user group id's to be mapped.  The format of the **/etc/subgid** file is  
+Edit the file **/etc/subgid** and add user group id's to be mapped.  
+
+The format of the **/etc/subgid** file is  
 
     user-name:group-id:count  
 
@@ -111,35 +120,31 @@ where 1002 is the _group-id of the docker group_, instead the user-group id.
 ______
 ### Test user-remapping
 
-**1. Download and start a simple command-shell container:**
+**1. Download and start a simple command-shell container**
 
     docker run -it --name=shell --rm -v /tmp:/testdir alpine:latest /bin/sh  
 
-**2. At the # prompt, create a file in the /testdir folder:**  
+**2. At the # prompt, create a file** 
 
     touch /testdir/testfile  
 
 **3. Check ownership of the file**  
 
     ls -l /testdir/testfile  
-
-and  
-
     ls -ln /testdir/testfile  
 
-the first output should show ownership by root:root, and the second output should show ownership by 1:1  
+The first output should show ownership by **root:root**, and the second output should show ownership by **1:1**.  
 
-**4. Exit the docker session (exit) and check the file ownership of the newly created /tmp/testfile**  
+**4. Exit the docker container (exit)**  
+
+Check the file ownership of the newly created **/tmp/testfile**  
 
     ls -l /tmp/testfile  
-
-and  
-
     ls -ln /tmp/testfile  
 
-the first output should show ownership by user-name:docker-group, and the second output should show ownership by user-id:docker-group-id.  
+the first output should show ownership by **user-name:docker-group**, and the second output should show ownership by **user-id:docker-group-id**.  
 
-For the examples above, the output should show owned by jay:docker and 1000:1002  
+For the examples above, the output should show owned by **jay:docker** and **1000:1002**.  
 
 ______
 ## Resources  
@@ -154,7 +159,10 @@ ______
 - [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at _Docker Docs_:  
 ----
 - [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujens Blog_  
-- [**Container Namespaces - Deep Dive into Container Networking**](https://platform9.com/blog/container-namespaces-deep-dive-container-networking/) at _Docker Hub_
+- [**Container Namespaces - Deep Dive into Container Networking**](https://platform9.com/blog/container-namespaces-deep-dive-container-networking/) at _Docker Hub_  
+- [**Namespaces in operation, part 1: namespaces overview**](https://lwn.net/Articles/528078/) at [**LWN.net**](https://lwn.net/)  
+- [**User namespaces progress**](https://lwn.net/Articles/528078/) at [**LWN.net**](https://lwn.net/)  
+
 ----
 - [**Blowb – 3.3. Set up Dnsmasq**](http://docs.blowb.org/setup-host/dnsmasq.html) at _Blowb Docs_  
 - [**Overriding Docker DNS Servers**](https://blog.rendle.io/a-quick-note-on-docker-dns-resolution/) at _The Codeface_  
