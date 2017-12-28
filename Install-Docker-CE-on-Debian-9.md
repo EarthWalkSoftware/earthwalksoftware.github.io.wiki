@@ -1,62 +1,58 @@
-Install and Configure Docker
+### Install and Configure Docker
 
-In the following, login as root (or sudo -s) or use sudo before restricted commands.
+In the following, login as root (or sudo -s) or use sudo before restricted commands.  
 
-Refer to Docker Community Edition for Debian for more details.
+Refer to Docker Community Edition for Debian for more details.  
 
- 1. Install additional utilities:
+1. Install additional utilities:  
 
-apt install apt-transport-https ca-certificates curl gnupg2 wget software-properties-common gdebi
+    apt install apt-transport-https ca-certificates curl gnupg2 wget software-properties-common gdebi
 
- 2. Create the docker group
+2. Create the docker group  
 
-groupadd docker
+    groupadd docker
 
- 3. Add users to the docker group:
+3. Add users to the docker group:  
 
-usermod -aG docker <user>
+    usermod -aG docker <user>
 
- 4. Install docker-ce package:
+4. Install docker-ce package:  
 
-wget https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_17.12.0-ce-0-debian_amd64.deb
-gdebi docker-ce*.deb
+    wget https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_17.12.0-ce-0-debian_amd64.deb  
+    gdebi docker-ce*.deb  
 
- 5. Check proper installation:
+5. Check proper installation:  
 
-docker run --name=hello hello-world
+    docker run --name=hello hello-world
 
- 6. Install the docker service:
+6. Install the docker service:
 
-systemctl enable docker.service
+    systemctl enable docker.service
 
- 7. Setup the docker host DNS server addresses.  Edit /etc/default/docker and make the following change:
+7. Setup the docker host DNS server addresses.  Edit /etc/default/docker and make the following change:
 
-DOCKER_OPTS=”--dns 8.8.8.8 --dns=8.8.4.4”
+    DOCKER_OPTS=”--dns 8.8.8.8 --dns=8.8.4.4”
 
- 8. Firewall setup
+8. Install and configure firewall
 
- a) Install the firewall if it is not already installed
+    apt -y install firewalld  
+    firewall-cmd --zone=public --permanent --add-port=1000/tcp  
+    firewall-cmd --zone=public --permanent --add-port=2375/tcp  
+    firewall-cmd --zone=public --permanent --add-port=2376/tcp  
+    firewall-cmd --reload  
 
-apt install firewalld
+9. Start the docker daemon:  
 
- b) Open firewall ports:
+    systemctl start docker.service  
 
-firewall-cmd --zone=public --permanent --add-port=1000/tcp
-firewall-cmd --zone=public --permanent --add-port=2375/tcp
-firewall-cmd --zone=public --permanent --add-port=2376/tcp
-firewall-cmd --reload
+10. Reboot to install changes and automatically start the dockerd daemon.
 
- 9. Start the docker daemon:
+    reboot
 
-systemctl start docker.service
+11. Docker should be available to run without sudo by any user added to the docker group.
 
- 10. Reboot to install changes and automatically start the dockerd daemon.
-
-reboot
-
- 11. Docker should be available to run without sudo by any user added to the docker group.
-
-Docker-Compose
+______
+### Docker-Compose
  12. Install docker-compose
  a) Goto the docker-compose releases page
  https://github.com/docker/compose/releases/ 
