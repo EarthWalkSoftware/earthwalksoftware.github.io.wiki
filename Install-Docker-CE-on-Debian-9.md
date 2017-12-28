@@ -1,8 +1,6 @@
+Login as root (or **su** or **sudo -s**) or use **sudo** before restricted commands.  
+______
 ### Install and Configure Docker
-
-In the following, login as root (or sudo -s) or use sudo before restricted commands.  
-
-Refer to Docker Community Edition for Debian for more details.  
 
 **1. Install additional utilities:**  
 
