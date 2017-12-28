@@ -65,49 +65,46 @@ Goto the docker-compose releases page (https://github.com/docker/compose/release
     docker-compose --version  
 
 ______
-### Enable user-remapping (namespace)
+### Enable user namespace remapping (a.k.a. Subordinate uid/gid mapping)
 
-NOTE:  
+**After following this procedure, previously downloaded images and/or created containers will NO LONGER be available with _docker images_ or _docker ps -a_.**  They may be restored by changing the name of **/etc/docker/daemon.json** and then rebooting, at the cost of subordinate namespaces no longer being available.
 
-
+For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujens Blog_, is an excellent reference
+______
 **1. Enable the docker namespaces**  
-Create and/or edit the docker /etc/docker/daemon.json file and add the following:  
+Create and/or edit the docker **/etc/docker/daemon.json** file and add the following:  
 
     {  
     “userns-remap”: “USER”  
     }  
 
-NOTE: USER must be a user in the /etc/passwd file, but not necessarily one that logs in.
+NOTE: USER must be a user in the **/etc/passwd** file, but not necessarily one that logs in.
 
 **2. Reboot to install the docker namespaces option.**  
 
-**3. Configure subordinate user identifiers (subuid).**  
+**3. Configure subordinate user identifiers (/etc/subuid).**  
 
-    /etc/subuid  
-
-the format of the subuid file is  
+Edit the file **/etc/subuid** and add user id's to be mapped.  The format of the **/etc/subuid** file is  
 
     user-name:user-id:count  
 
-for example,  
+For example,  
 
     jay:1000:1  
     jay:100000:65536  
 
-**4. Configure subordinate group identifiers (subgid).**  
+**4. Configure subordinate group identifiers (/etc/subgid).**  
 
-    /etc/subgid  
-
-the format of the subgid file is  
+Edit the file **/etc/subgid** and add user group id's to be mapped.  The format of the **/etc/subgid** file is  
 
     user-name:group-id:count  
 
-for example,  
+For example,  
 
     jay:1002:65536  
     jay:100000:65536  
 
-where 1002 is the group-id of the docker group, instead the user-group id.  
+where 1002 is the _group-id of the docker group_, instead the user-group id.  
 
 **5. Reboot to install the changes.**  
 
