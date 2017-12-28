@@ -147,7 +147,7 @@ ______
 
 - [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at _Docker Docs_:  
 
-- [**InstallDocker Compose**](https://docs.docker.com/compose/install/) at _Docker Docs_:  
+- [**Install Docker Compose**](https://docs.docker.com/compose/install/) at _Docker Docs_:  
 
 - [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujens Blog_  
 
