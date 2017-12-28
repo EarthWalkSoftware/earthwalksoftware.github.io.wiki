@@ -111,37 +111,68 @@ where 998 is the group-id of the docker group, instead the user-group id.
 
 ### Test user-remapping
 
- a) Download and start a simple command-shell container:
-docker run -it --name=shell --rm -v /tmp:/testdir alpine:latest /bin/sh
- b) at the # prompt, create a file in the /testdir folder:
-touch /testdir/testfile
- c) check ownership of the file
-ls -l /testdir/testfile
-and
-ls -ln /testdir/testfile
-the first output should show ownership by root:root, and the second output should show ownership by 1:1
- d) exit the docker session (exit) and check the file ownership of the newly created /tmp/testfile
-ls -l /tmp/testfile
-and
-ls -ln /tmp/testfile
-the first output should show ownership by user-name:docker-group, and the second output should show ownership by user-id:docker-group-id
-for the examples above, the output should show owned by jay:docker and 1000:99
+**1. Download and start a simple command-shell container:**
 
+    docker run -it --name=shell --rm -v /tmp:/testdir alpine:latest /bin/sh  
 
- 17. Resources
-Get Docker CE for Debian at Docker Docs
-InstallDocker Compose at Docker Docs
-Use Linux user namespaces to fix permissions in docker volumes at Jujens' Blog
+**2. At the # prompt, create a file in the /testdir folder:**  
 
-How-to Install Docker Engine on Diabian 9 Strecth Linux at Linux Config
-Docker Community Edition for Debian at Docker Docs
-Post Installation Steps for Linux at Docker Docs
-How to install docker-compose on Debian 9 (Stretch) at How To Install
+    touch /testdir/testfile  
 
-Use Linux user namespaces to fix permissions in docker volumes at Jujen’s Blog
+**3. Check ownership of the file**  
 
-Blowb – 3.2. Install Docker at Blowb Docs
-Blowb – 3.3. Set up Dnsmasq at Blowb Docs
+    ls -l /testdir/testfile  
 
-Overriding Docker DNS Servers at the codeface
+and  
 
+    ls -ln /testdir/testfile  
+
+the first output should show ownership by root:root, and the second output should show ownership by 1:1  
+
+**4. Exit the docker session (exit) and check the file ownership of the newly created /tmp/testfile**  
+
+    ls -l /tmp/testfile  
+
+and  
+
+    ls -ln /tmp/testfile  
+
+the first output should show ownership by user-name:docker-group, and the second output should show ownership by user-id:docker-group-id.  
+
+For the examples above, the output should show owned by jay:docker and 1000:99  
+
+______
+## Resources  
+
+- Get Docker CE for Debian at Docker Docs:  
+https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository  
+
+- InstallDocker Compose at Docker Docs:  
+https://docs.docker.com/compose/install/  
+
+- Use Linux user namespaces to fix permissions in docker volumes at Jujens' Blog  
+https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/  
+
+- How-to Install Docker Engine on Diabian 9 Strecth Linux at Linux Config  
+https://linuxconfig.org/how-to-install-docker-engine-on-debian-9-stretch-linux  
+
+- Docker Community Edition for Debian at Docker Docs  
+https://docs.docker.com/engine/installation/linux/docker-ce/debian/  
+
+- Post Installation Steps for Linux at Docker Docs  
+https://docs.docker.com/engine/installation/linux/linux-postinstall/  
+
+- How to install docker-compose on Debian 9 (Stretch) at How To Install  
+https://www.howtoinstall.co/en/debian/stretch/docker-compose  
+
+- Use Linux user namespaces to fix permissions in docker volumes at Jujen’s Blog  
+https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/
+
+- Blowb – 3.2. Install Docker at Blowb Docs  
+http://docs.blowb.org/setup-host/docker.html  
+
+- Blowb – 3.3. Set up Dnsmasq at Blowb Docs  
+http://docs.blowb.org/setup-host/dnsmasq.html  
+
+- Overriding Docker DNS Servers at the codeface  
+https://blog.rendle.io/a-quick-note-on-docker-dns-resolution/  
