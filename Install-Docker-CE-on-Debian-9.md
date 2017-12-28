@@ -4,36 +4,36 @@ In the following, login as root (or sudo -s) or use sudo before restricted comma
 
 Refer to Docker Community Edition for Debian for more details.  
 
-1. Install additional utilities:  
+**1. Install additional utilities:**  
 
     apt install apt-transport-https ca-certificates curl gnupg2 wget software-properties-common gdebi
 
-2. Create the docker group  
+**2. Create the docker group:**  
 
     groupadd docker
 
-3. Add users to the docker group:  
+**3. Add users to the docker group:**  
 
     usermod -aG docker <user>
 
-4. Install docker-ce package:  
+**4. Install docker-ce package:**  
 
     wget https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_17.12.0-ce-0-debian_amd64.deb  
     gdebi docker-ce*.deb  
 
-5. Check proper installation:  
+**5. Check proper installation:**  
 
     docker run --name=hello hello-world
 
-6. Install the docker service:
+**6. Install the docker service:**  
 
-    systemctl enable docker.service
+    systemctl enable docker.service  
 
-7. Setup the docker host DNS server addresses.  Edit /etc/default/docker and make the following change:
+**7. Setup the docker host DNS server addresses.  Edit /etc/default/docker and make the following change:**  
 
-    DOCKER_OPTS=”--dns 8.8.8.8 --dns=8.8.4.4”
+    DOCKER_OPTS=”--dns 8.8.8.8 --dns=8.8.4.4”  
 
-8. Install and configure firewall
+**8. Install and configure firewall.**  
 
     apt -y install firewalld  
     firewall-cmd --zone=public --permanent --add-port=1000/tcp  
@@ -41,51 +41,76 @@ Refer to Docker Community Edition for Debian for more details.
     firewall-cmd --zone=public --permanent --add-port=2376/tcp  
     firewall-cmd --reload  
 
-9. Start the docker daemon:  
+**9. Start the docker daemon:**  
 
     systemctl start docker.service  
 
-10. Reboot to install changes and automatically start the dockerd daemon.
+**10. Reboot to install changes and automatically start the dockerd daemon.**  
 
-    reboot
+    reboot  
 
-11. Docker should be available to run without sudo by any user added to the docker group.
+**11. Docker should be available to run without sudo by any user added to the docker group.**  
 
 ______
 ### Docker-Compose
- 12. Install docker-compose
- a) Goto the docker-compose releases page
- https://github.com/docker/compose/releases/ 
-and select the newest release
- b) Download and install docker-compose
-sudo curl -L https://github.com/docker/compose/releases/download/1.18.0/docker-compose- `uname -s`-`uname -m` -o /usr/local/bin/docker-compose
-chmod +x /usr/local/bin/docker-compose
- 13. Test installation:
-docker-compose --version
-Enable user-remapping (namespace)
- 14. Enable the docker namespaces
- a) Create and/or edit the docker /etc/docker/daemon.json file and add the following:
-{
-    “userns-remap”: “USER”
-}
-NOTE: USER must be a user in the /etc/passwd file, but not necessarily one that logs in
- b) the docker namespaces will require stopping and restarting the docker daemon (easier to reboot).  This may be postponed until the following changes to docker user’s below have been completed.
- 15. Configure subordinate user and group identifiers
- a) /etc/subuid
-the format of the subuid file is
-user-name:user-id:count
-for example,
-jay:1000:1
-jay:100000:65536
- b) /etc/subgid
-the format of the subgid file is
-user-name:group-id:count
-for example,
-jay:998:65536
-jay:100000:65536
-where 998 is the group-id of the docker group, instead the user-group id
- c) Reboot to install the changes.
- 16. Test user-remapping
+
+**1. Install docker-compose**  
+
+Goto the docker-compose releases page (https://github.com/docker/compose/releases/) and select the newest release.  Download and install docker-compose  
+
+    curl -L https://github.com/docker/compose/releases/download/1.18.0/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose  
+    chmod +x /usr/local/bin/docker-compose  
+
+**2. Test installation:**  
+
+    docker-compose --version  
+
+______
+### Enable user-remapping (namespace)
+
+**1. Enable the docker namespaces**  
+Create and/or edit the docker /etc/docker/daemon.json file and add the following:  
+
+    {  
+    “userns-remap”: “USER”  
+    }  
+
+NOTE: USER must be a user in the /etc/passwd file, but not necessarily one that logs in.
+
+**2. Reboot to install the the docker namespaces option.**  
+
+**3. Configure subordinate user identifiers (subuid).**  
+
+    /etc/subuid  
+
+the format of the subuid file is  
+
+    user-name:user-id:count  
+
+for example,  
+
+    jay:1000:1  
+    jay:100000:65536  
+
+**4. Configure subordinate group identifiers (subgid).**  
+
+    /etc/subgid  
+
+the format of the subgid file is  
+
+    user-name:group-id:count  
+
+for example,  
+
+    jay:998:65536  
+    jay:100000:65536  
+
+where 998 is the group-id of the docker group, instead the user-group id.  
+
+**5. Reboot to install the changes.**  
+
+### Test user-remapping
+
  a) Download and start a simple command-shell container:
 docker run -it --name=shell --rm -v /tmp:/testdir alpine:latest /bin/sh
  b) at the # prompt, create a file in the /testdir folder:
