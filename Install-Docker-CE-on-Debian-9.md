@@ -1,4 +1,4 @@
-****### Install and Configure Docker
+### Install and Configure Docker
 
 In the following, login as root (or sudo -s) or use sudo before restricted commands.  
 
@@ -144,32 +144,25 @@ For the examples above, the output should show owned by jay:docker and 1000:99
 ______
 ## Resources  
 
-- [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at **Docker Docs**:  
+- [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at Docker Docs:  
 
-- [**InstallDocker Compose**[(https://docs.docker.com/compose/install/) at _Docker Docs_:  
-https://docs.docker.com/compose/install/  
+- [**InstallDocker Compose**](https://docs.docker.com/compose/install/) at _Docker Docs_:  
 
 - [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at Jujens' Blog  
 
 - [**How-to Install Docker Engine on Diabian 9 Strecth Linux**](https://linuxconfig.org/how-to-install-docker-engine-on-debian-9-stretch-linux) at Linux Config  
 
-- Docker Community Edition for Debian at Docker Docs  
-https://docs.docker.com/engine/installation/linux/docker-ce/debian/  
+- [**Docker Community Edition for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/) at Docker Docs  
 
-- Post Installation Steps for Linux at Docker Docs  
-https://docs.docker.com/engine/installation/linux/linux-postinstall/  
+- [**Post Installation Steps for Linux**](https://docs.docker.com/engine/installation/linux/linux-postinstall/) at Docker Docs  
 
-- How to install docker-compose on Debian 9 (Stretch) at How To Install  
-https://www.howtoinstall.co/en/debian/stretch/docker-compose  
+- [**How to install docker-compose on Debian 9 (Stretch)**](https://www.howtoinstall.co/en/debian/stretch/docker-compose) at How To Install  
 
-- Use Linux user namespaces to fix permissions in docker volumes at Jujen’s Blog  
-https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/
+- [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at Jujen’s Blog  
 
-- Blowb – 3.2. Install Docker at Blowb Docs  
-http://docs.blowb.org/setup-host/docker.html  
+- [**Blowb – 3.2. Install Docker**](http://docs.blowb.org/setup-host/docker.html) at Blowb Docs  
 
-- Blowb – 3.3. Set up Dnsmasq at Blowb Docs  
-http://docs.blowb.org/setup-host/dnsmasq.html  
+- [**Blowb – 3.3. Set up Dnsmasq**](http://docs.blowb.org/setup-host/dnsmasq.html) at Blowb Docs  
 
-- Overriding Docker DNS Servers at the codeface  
-https://blog.rendle.io/a-quick-note-on-docker-dns-resolution/  
+- [**Overriding Docker DNS Servers**](https://blog.rendle.io/a-quick-note-on-docker-dns-resolution/) at the codeface  
+
