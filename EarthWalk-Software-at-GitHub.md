@@ -1,1 +1,1 @@
-Welcome to the earthwalksoftware.github.io wiki!
+Welcome to the EarthWalk Software Wiki
