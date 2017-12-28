@@ -158,10 +158,12 @@ ______
 - [**Install Docker Compose**](https://docs.docker.com/compose/install/) at _Docker Docs_:  
 - [**Get Docker CE for Debian**](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#set-up-the-repository) at _Docker Docs_:  
 ----
+- [**Isolate containers with an user namespace**](https://docs.docker.com/engine/security/userns-remap/) at [Docker Docs](https://docs.docker.com)  
 - [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujens Blog_  
 - [**Container Namespaces - Deep Dive into Container Networking**](https://platform9.com/blog/container-namespaces-deep-dive-container-networking/) at _Docker Hub_  
 - [**Namespaces in operation, part 1: namespaces overview**](https://lwn.net/Articles/528078/) at [**LWN.net**](https://lwn.net/)  
 - [**User namespaces progress**](https://lwn.net/Articles/528078/) at [**LWN.net**](https://lwn.net/)  
+- [**Using User Namespaces on Docker**](https://coderwall.com/p/s_ydlq/using-user-namespaces-on-docker) at [**Coderwall**](https://coderwall.com/)  
 
 ----
 - [**Blowb – 3.3. Set up Dnsmasq**](http://docs.blowb.org/setup-host/dnsmasq.html) at _Blowb Docs_  
