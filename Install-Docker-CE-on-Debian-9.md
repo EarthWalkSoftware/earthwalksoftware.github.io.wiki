@@ -77,19 +77,22 @@ ______
 For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/), at [_Jujens Blog_](https://www.jujens.eu/), is an excellent reference.
 ______
 **1. Enable the docker namespaces**  
-Create and/or edit the docker **/etc/docker/daemon.json** file and add the following:  
+
+Create a user for docker remapping:
+
+    adduser dockremap
+
+**2. Edit the file /etc/docker/daemon.json**
+
+Add the following:  
 
     {  
-    “userns-remap”: “USER”  
+    “userns-remap”: “dockremap”  
     }  
-
-NOTE: USER must be a user in the **/etc/passwd** file, but not necessarily one that logs in.
-
-**2. Reboot to install the docker namespaces option.**  
 
 **3. Configure subordinate user identifiers**  
 
-Edit the file **/etc/subuid** and add user id's to be mapped.  
+Edit the file **/etc/subuid** and add user id's to be mapped and dockremap, as shown below.  
 
 The format of the **/etc/subuid** file is  
 
@@ -99,10 +102,11 @@ For example,
 
     jay:1000:1  
     jay:100000:65536  
+    dockremap:500000:65536
 
 **4. Configure subordinate group identifiers**  
 
-Edit the file **/etc/subgid** and add user group id's to be mapped.  
+Edit the file **/etc/subgid** and add user group id's to be mapped, and dockremap, as shown below.  
 
 The format of the **/etc/subgid** file is  
 
@@ -112,6 +116,7 @@ For example,
 
     jay:1002:65536  
     jay:100000:65536  
+    dockremap:500000:65536
 
 where 1002 is the _group-id of the docker group_, instead the user-group id.  
 
@@ -119,6 +124,8 @@ where 1002 is the _group-id of the docker group_, instead the user-group id.
 
 ______
 ### Test user-remapping
+
+**Login as a user for the following tests**
 
 **1. Download and start a simple command-shell container**
 
@@ -160,10 +167,10 @@ ______
 ----
 - [**Isolate containers with an user namespace**](https://docs.docker.com/engine/security/userns-remap/) at [Docker Docs](https://docs.docker.com)  
 - [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/) at _Jujens Blog_  
-- [**Container Namespaces - Deep Dive into Container Networking**](https://platform9.com/blog/container-namespaces-deep-dive-container-networking/) at _Docker Hub_  
 - [**Namespaces in operation, part 1: namespaces overview**](https://lwn.net/Articles/528078/) at [**LWN.net**](https://lwn.net/)  
 - [**User namespaces progress**](https://lwn.net/Articles/528078/) at [**LWN.net**](https://lwn.net/)  
 - [**Using User Namespaces on Docker**](https://coderwall.com/p/s_ydlq/using-user-namespaces-on-docker) at [**Coderwall**](https://coderwall.com/)  
+- [**Container Namespaces - Deep Dive into Container Networking**](https://platform9.com/blog/container-namespaces-deep-dive-container-networking/) at _Docker Hub_  
 
 ----
 - [**Blowb – 3.3. Set up Dnsmasq**](http://docs.blowb.org/setup-host/dnsmasq.html) at _Blowb Docs_  
