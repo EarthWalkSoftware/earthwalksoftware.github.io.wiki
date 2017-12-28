@@ -77,7 +77,7 @@ Create and/or edit the docker /etc/docker/daemon.json file and add the following
 
 NOTE: USER must be a user in the /etc/passwd file, but not necessarily one that logs in.
 
-**2. Reboot to install the the docker namespaces option.**  
+**2. Reboot to install the docker namespaces option.**  
 
 **3. Configure subordinate user identifiers (subuid).**  
 
@@ -102,10 +102,10 @@ the format of the subgid file is
 
 for example,  
 
-    jay:998:65536  
+    jay:1002:65536  
     jay:100000:65536  
 
-where 998 is the group-id of the docker group, instead the user-group id.  
+where 1002 is the group-id of the docker group, instead the user-group id.  
 
 **5. Reboot to install the changes.**  
 
@@ -139,7 +139,7 @@ and
 
 the first output should show ownership by user-name:docker-group, and the second output should show ownership by user-id:docker-group-id.  
 
-For the examples above, the output should show owned by jay:docker and 1000:99  
+For the examples above, the output should show owned by jay:docker and 1000:1002  
 
 ______
 ## Resources  
