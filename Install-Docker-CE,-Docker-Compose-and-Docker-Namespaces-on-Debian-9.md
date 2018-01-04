@@ -59,20 +59,6 @@ If docker fails to start, check that **docker.service** is running
 If it is not running, repeat steps **8** and **9** at least once - sometimes, the first reboot of Debian does not always enable the service. 
 
 ______
-### Docker-Compose
-
-**1. Install docker-compose**  
-
-Goto the docker-compose releases page (https://github.com/docker/compose/releases/) and select the newest release.  Download and install docker-compose  
-
-    curl -L https://github.com/docker/compose/releases/download/1.18.0/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose  
-    chmod +x /usr/local/bin/docker-compose  
-
-**2. Test installation:**  
-
-    docker-compose --version  
-
-______
 ### Enable user namespace remapping (a.k.a. Subordinate uid/gid mapping)
 
 **After following this procedure, previously downloaded images and/or created containers will NO LONGER be available with _docker images_ or _docker ps -a_.**  They may be restored by changing the name of **/etc/docker/daemon.json** and then rebooting, at the cost of subordinate namespaces no longer being available.
@@ -155,6 +141,20 @@ Check the file ownership of the newly created **/tmp/testfile**
 the first output should show ownership by **user-name:docker-group**, and the second output should show ownership by **user-id:docker-group-id**.  
 
 For the examples above, the output should show owned by **jay:docker** and **1000:1002**.  
+
+______
+### Docker-Compose
+
+**1. Install docker-compose**  
+
+Goto the docker-compose releases page (https://github.com/docker/compose/releases/) and select the newest release.  Download and install docker-compose  
+
+    curl -L https://github.com/docker/compose/releases/download/1.18.0/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose  
+    chmod +x /usr/local/bin/docker-compose  
+
+**2. Test installation:**  
+
+    docker-compose --version  
 
 ______
 ## Resources  
