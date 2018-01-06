@@ -69,7 +69,7 @@ ______
 
 Create a user for docker remapping:
 
-    adduser dockremap
+    adduser --no-create-home --disabled-login dockremap
 
 **2. Edit the file /etc/docker/daemon.json**
 
