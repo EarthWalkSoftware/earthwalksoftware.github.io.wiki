@@ -79,6 +79,12 @@ Add the following:
     “userns-remap”: “dockremap”  
     }  
 
+**4. Add user-ns start-up option**  
+
+Edit the file **/etc/default/docker**, locate **DOCKER_OPTS** and add  **--userns-remap=dockremap**, as shown below.  
+
+    DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4 --userns-remap=dockremap"  
+
 **3. Configure subordinate user identifiers**  
 
 Edit the file **/etc/subuid** and add user id's to be mapped and dockremap, as shown below.  
