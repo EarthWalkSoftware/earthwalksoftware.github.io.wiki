@@ -2,8 +2,8 @@
 
 ____  
 #### Docker-CE Projects  
-- [earthwalksoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
--  [earthwalksoftware/alpine-lamps](https://hub.docker.com/r/earthwalksoftware/alpine-lamps/)
+- [Alpine NGINX](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
+- [Alpine LAMPS](https://hub.docker.com/r/earthwalksoftware/alpine-lamps/)
 ____  
 #### Documents  
 - **Installing Docker-CE**  
