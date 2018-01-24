@@ -27,13 +27,7 @@ ______
 
     docker run --rm --name=hello hello-world
 
-**6. Setup the docker host DNS server addresses.**  
-
-Edit **/etc/default/docker** and make the following change:  
-
-    DOCKER_OPTS=”--dns 8.8.8.8 --dns=8.8.4.4”  
-
-**7. Install and configure firewall.**  
+**6. Install and configure firewall.**  
 
     apt -y install firewalld  
     firewall-cmd --zone=public --permanent --add-port=1000/tcp  
@@ -41,12 +35,12 @@ Edit **/etc/default/docker** and make the following change:
     firewall-cmd --zone=public --permanent --add-port=2376/tcp  
     firewall-cmd --reload  
 
-**8. Enable and start the docker service:**  
+**7. Enable and start the docker service:**  
 
     systemctl enable docker.service  
     systemctl start docker.service  
 
-**9. Reboot to install changes and automatically start the dockerd daemon.**  
+**8. Reboot to install changes and automatically start the dockerd daemon.**  
 
     reboot  
 
@@ -65,29 +59,21 @@ ______
 
 For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/), at [_Jujens Blog_](https://www.jujens.eu/), is an excellent reference.
 ______
-**1. Enable the docker namespaces**  
-
-Create a user for docker remapping:
-
-    adduser --no-create-home --disabled-login dockremap
-
-**2. Edit the file /etc/docker/daemon.json**
+**1. Edit the file /etc/docker/daemon.json**
 
 Add the following:  
 
     {  
-    “userns-remap”: “dockremap”  
+    “userns-remap”: “<user>”  
     }  
 
-**4. Add user-ns start-up option**  
+where <user> is the user being added to subuid and subgid.
 
-Edit the file **/etc/default/docker**, locate **DOCKER_OPTS** and add  **--userns-remap=dockremap**, as shown below.  
+Note: Use comma (,) to separate entries in daemon.json.
 
-    DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4 --userns-remap=dockremap"  
+**2. Configure subordinate user identifiers**  
 
-**3. Configure subordinate user identifiers**  
-
-Edit the file **/etc/subuid** and add user id's to be mapped and dockremap, as shown below.  
+Edit the file **/etc/subuid** and add user id's to be mapped, as shown below.  
 
 The format of the **/etc/subuid** file is  
 
@@ -97,11 +83,10 @@ For example,
 
     jay:1000:1  
     jay:100000:65536  
-    dockremap:500000:65536
 
-**4. Configure subordinate group identifiers**  
+**3. Configure subordinate group identifiers**  
 
-Edit the file **/etc/subgid** and add user group id's to be mapped, and dockremap, as shown below.  
+Edit the file **/etc/subgid** and add user group id's to be mapped, as shown below.  
 
 The format of the **/etc/subgid** file is  
 
@@ -111,11 +96,10 @@ For example,
 
     jay:1002:65536  
     jay:100000:65536  
-    dockremap:500000:65536
 
-where 1002 is the _group-id of the docker group_, instead the user-group id.  
+where 1002 is the _group-id of the **docker** group_, instead the **user-group** id.  
 
-**5. Reboot to install the changes.**  
+**4. Reboot to install the changes.**  
 
 ______
 ### Test user-remapping
