@@ -3,7 +3,7 @@
 ____  
 #### Docker-CE Projects  
 - [earthwalksoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
-  + EarthWalkSoftware NGINX Experimental
+  + NGINX Experimental
 
 ____  
 #### Documents  
