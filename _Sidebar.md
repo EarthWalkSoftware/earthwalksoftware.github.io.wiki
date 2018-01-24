@@ -12,7 +12,7 @@ ____
 
 - [Docker Registry SSL](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
 
-- [Kaptain Debian](https://hub.docker.com/r/earthwalksoftware/kaptain-debian/) - [earthwalksoftware/kaptain-debian](https://hub.docker.com/r/earthwalksoftware/kaptain-debian/)  
+- [Kaptain Debian](https://hub.docker.com/r/earthwalksoftware/kaptain-debian/)  
 ____  
 #### Documents  
 - **Installing Docker-CE**  
