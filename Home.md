@@ -9,6 +9,9 @@ ____
   + Based on the latest NGINX mainline version in an Alpine Linux edge docker image.  
 - [Alpine SVN](https://hub.docker.com/r/earthwalksoftware/alpine-svn/) - [earthwalksoftware/alpine-svn](https://hub.docker.com/r/earthwalksoftware/alpine-svn/)  
   + AlpineLinux + Subversion + Apache 2 + WebDav  
+- [Debian Base Gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/) - [earthwalksoftware/debian-base-gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/)    
+  + Builds upon *earthwalksoftware/debian-base* to include basic graphical dialog packages and framework setup.  
+
 ____   
 #### Documents  
 - [pkgcache](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
