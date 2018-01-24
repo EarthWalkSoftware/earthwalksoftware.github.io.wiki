@@ -50,7 +50,7 @@ If docker fails to start, check that **docker.service** is running
 
     systemctl status docker.service  
 
-If it is not running, repeat steps **8** and **9** at least once - sometimes, the first reboot of Debian does not always enable the service. 
+If it is not running, repeat steps **7** and **8** at least once - sometimes, the first reboot of Debian does not always enable the service. 
 
 ______
 ### Enable user namespace remapping (a.k.a. Subordinate uid/gid mapping)
