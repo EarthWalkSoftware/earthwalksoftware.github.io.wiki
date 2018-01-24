@@ -8,6 +8,9 @@ ____
 
 - [Debian Base](https://hub.docker.com/r/earthwalksoftware/debian-base/)  
 - [Debian Base GUI](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/)  
+
+- [Docker Registry SSL](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
+
 ____  
 #### Documents  
 - **Installing Docker-CE**  
