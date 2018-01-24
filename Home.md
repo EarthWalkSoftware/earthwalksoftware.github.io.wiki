@@ -10,7 +10,7 @@ ____
 - [Alpine SVN](https://hub.docker.com/r/earthwalksoftware/alpine-svn/) - [earthwalksoftware/alpine-svn](https://hub.docker.com/r/earthwalksoftware/alpine-svn/)  
   + AlpineLinux + Subversion + Apache 2 + WebDav  
 - [Debian Base Gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/) - [earthwalksoftware/debian-base-gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/)    
-  + Builds upon **earthwalksoftware/debian-base** to create a basic X11 framework to run gui dialogs connect it to the docker host.  
+  + Builds upon **earthwalksoftware/debian-base** to create a basic X11 framework to run gui dialogs on the docker host display.  
 
 ____   
 #### Documents  
