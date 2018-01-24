@@ -12,11 +12,14 @@ ____
 - [Alpine SVN](https://hub.docker.com/r/earthwalksoftware/alpine-svn/) - [earthwalksoftware/alpine-svn](https://hub.docker.com/r/earthwalksoftware/alpine-svn/)  
   + AlpineLinux + Subversion + Apache 2 + WebDav  
 - [Debian Base](https://hub.docker.com/r/earthwalksoftware/debian-base/) - [earthwalksoftware/debian-base](https://hub.docker.com/r/earthwalksoftware/debian-base/)  
+
   + A **Debian 9** docker image with supervisor and init.
 - [Debian Base Gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/) - [earthwalksoftware/debian-base-gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/)    
   + Builds upon **earthwalksoftware/debian-base** to create a basic X11 framework to run gui dialogs on the docker host display.  
+
 - [Docker Registry SSL](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/) - [earthwalksoftware/docker-registry-ssl](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
   + Implements an interactive console-based ssl certificate generator for use with *docker registry* using *openssl*.  
+
 - [Kaptain Debian](https://hub.docker.com/r/earthwalksoftware/kaptain-debian/) - [earthwalksoftware/kaptain-debian](https://hub.docker.com/r/earthwalksoftware/kaptain-debian/)  
   + Creates a docker container from the debian-base-gui image and Kaptain, a graphical front-end tool for creating dialog interfaces for command-line programs.
 ____   
