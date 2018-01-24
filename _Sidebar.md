@@ -2,14 +2,14 @@
 
 ____  
 #### Docker-CE Projects  
-  - [earthwalksoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
-    + EarthWalkSoftware NGINX Experimental
+- [earthwalksoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
+  + EarthWalkSoftware NGINX Experimental
 
 ____  
 #### Documents  
-  - **Installing Docker-CE**  
-    + [Debian 9](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/Install-Docker-CE-on-Debian-9)  
+- **Installing Docker-CE**  
+  + [Debian 9](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/Install-Docker-CE-on-Debian-9)  
 
-  - [pkgcache - a plug-in](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
+- [pkgcache - a plug-in](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
 ____  
 
