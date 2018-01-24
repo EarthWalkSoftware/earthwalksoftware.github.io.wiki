@@ -13,7 +13,7 @@ ____
   + A **Debian 9** docker image with supervisor and init.
 - [Debian Base Gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/) - [earthwalksoftware/debian-base-gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/)    
   + Builds upon **earthwalksoftware/debian-base** to create a basic X11 framework to run gui dialogs on the docker host display.  
-
+- [Docker Registry SSL](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/) - [earthwalksoftware/docker-registry-ssl](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
 ____   
 #### Documents  
 - [pkgcache](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
