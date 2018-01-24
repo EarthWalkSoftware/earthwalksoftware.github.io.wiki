@@ -59,6 +59,13 @@ ______
 
 For a detailed discussion of how **Subordinate uid/gid mapping** works, refer to the _Resources_ list at the end of this document.  In particular,  [**Use Linux user namespaces to fix permissions in docker volumes**](https://www.jujens.eu/posts/en/2017/Jul/02/docker-userns-remap/), at [_Jujens Blog_](https://www.jujens.eu/), is an excellent reference.
 ______
+
+#### Note:  
+
+The procedure below is not what the _user-namespace_ reference requires, but it is close.  In particular, _userns-remap_ is supposed to be any user in the _passwd_ file, but does not have to be login capable.  However, that would not work on either **Debian 9.2** or **Debian 9.3** with the following docker versions: **17.09.x**, **17.10.x** and **17.12.x**.  
+
+The following procedure appears to work, and is use on **Debian 9.2 using docker-ce 17.09**, and on **Debian 9.3 using docker-ce versions 17.10 and 17.12**:
+
 **1. Edit the file /etc/docker/daemon.json**
 
 Add the following:  
@@ -67,7 +74,7 @@ Add the following:
     “userns-remap”: “<user>”  
     }  
 
-where <user> is the user being added to subuid and subgid.
+where _<user>_ is the user being added to _subuid_ and _subgid_.
 
 Note: Use comma (,) to separate entries in daemon.json.
 
@@ -97,7 +104,7 @@ For example,
     jay:1002:65536  
     jay:100000:65536  
 
-where 1002 is the _group-id of the **docker** group_, instead the **user-group** id.  
+where _1002_ is the _group-id of the **docker** group_, instead of the **user-group** id.  
 
 **4. Reboot to install the changes.**  
 
