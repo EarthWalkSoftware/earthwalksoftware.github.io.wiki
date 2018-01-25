@@ -1,4 +1,4 @@
-### EarthWalkSoftware 
+### EarthWalk Software 
 
 The following **EarthWalk Software Wiki** pages are available:  
 ____  
