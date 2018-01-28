@@ -1,6 +1,6 @@
 ### [EarthWalk Software Web](https://earthwalksoftware.github.io/)  
 ____
-The links given below are presented in the following format:  
+**The links given below are presented in the following format**:  
 
     <GitHub Project URL> - <DockerHub Project URL>  
 ____  
@@ -26,7 +26,7 @@ ____
 ____   
 #### Notes  
 - **Install Docker-CE**  
-  + [Install Docker CE on Debian 9](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/Install-Docker-CE-on-Debian-9)  
+  + [Debian 9](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/Install-Docker-CE-on-Debian-9)  
 
 ____   
 #### Exercises  
