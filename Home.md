@@ -16,7 +16,7 @@ ____
 - [Alpine Registry SSL](https://github.com/EarthWalkSoftware/alpine-registry-ssl) - [earthwalksoftware/docker-registry-ssl](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
   + Implements an interactive console-based ssl certificate generator for use with *docker registry* using *openssl*.  
 - [Alpine SVN](https://github.com/EarthWalkSoftware/alpine-svn/) - [earthwalksoftware/alpine-svn](https://hub.docker.com/r/earthwalksoftware/alpine-svn/)  
-  + AlpineLinux + Subversion + Apache 2 + WebDav  
+  + AlpineLinux + Subversion + Apache 2 + WebDav.  
 ____  
 - [Debian Base](https://github.com/EarthWalkSoftware/debian-base/) - [earthwalksoftware/debian-base](https://hub.docker.com/r/earthwalksoftware/debian-base/)  
   + A **Debian 9** docker image with supervisor and init.
@@ -33,6 +33,6 @@ ____
 ____   
 #### Documents  
 - [pkgcache](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
-    + A simple **alpine-nginx** package server to provide an easy method for injecting non-repository packages into a Docker build process  
+    + A simple **alpine-nginx** package server to provide an easy method for injecting non-repository packages into a Docker build process in a consistent and repeatable manner.  
 ____  
 
