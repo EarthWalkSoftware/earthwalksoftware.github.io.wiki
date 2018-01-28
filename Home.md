@@ -24,7 +24,7 @@ ____
   + Builds upon **earthwalksoftware/debian-base** to create a basic X11 framework to run gui dialogs on the docker host display.  
 ____  
 - [Kaptain Debian](https://github.com/EarthWalkSoftware/kaptain-debian/) - [earthwalksoftware/kaptain-debian](https://hub.docker.com/r/earthwalksoftware/kaptain-debian/)  
-  + Creates a docker container from the debian-base-gui image and Kaptain, a graphical front-end tool for creating dialog interfaces for command-line programs.
+  + Creates a docker container from the [earthwalksoftware/debian-base-gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/) image and [Kaptain](http://kaptain.sourceforge.net/), a graphical front-end tool for creating dialog interfaces for command-line programs.
 ____   
 #### Notes  
 - **Install Docker-CE**  
