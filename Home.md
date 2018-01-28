@@ -24,6 +24,9 @@ ____
   + Creates a docker container from the debian-base-gui image and Kaptain, a graphical front-end tool for creating dialog interfaces for command-line programs.
 ____   
 #### Documents  
+- **Install Docker-CE**  
+  + [](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/Install-Docker-CE-on-Debian-9)  
+
 - [pkgcache](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
     + A simple package server to provide an easy method for injecting non-repository packages into a Docker build process  
 ____  
