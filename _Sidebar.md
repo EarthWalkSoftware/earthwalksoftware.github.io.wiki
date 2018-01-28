@@ -5,7 +5,7 @@ ____
 #### Docker Projects  
 
 **Alpine htop**  
-  - [docker](https://hub.docker.com/r/earthwalksoftware/alpine-htop/) | [git](https://github.com/EarthWalkSoftware/docker-alpine-htop)  
+  [docker](https://hub.docker.com/r/earthwalksoftware/alpine-htop/) | [git](https://github.com/EarthWalkSoftware/docker-alpine-htop)  
 
 - **Alpine LAMPS**  
   + [docker](https://hub.docker.com/r/earthwalksoftware/alpine-lamps/) | [git]  
