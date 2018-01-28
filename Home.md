@@ -31,7 +31,7 @@ ____
   + [Install Docker CE on Debian 9](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/Install-Docker-CE-on-Debian-9)  
 
 ____   
-#### Documents  
+#### Exercises  
 - [pkgcache](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
     + A simple **alpine-nginx** package server to provide an easy method for injecting non-repository packages into a Docker build process in a consistent and repeatable manner.  
 ____  
