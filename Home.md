@@ -1,4 +1,6 @@
-### [EarthWalk Software Web](https://earthwalksoftware.github.io/)  
+## Welcome to the EarthWalk Software Wiki pages.
+
+#### Visit the [EarthWalk Software Web Site](https://earthwalksoftware.github.io/).  
 ____
 **The links given below are presented in the following format**:  
 
