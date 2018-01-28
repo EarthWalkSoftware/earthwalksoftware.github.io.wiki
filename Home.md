@@ -9,7 +9,7 @@ ____
 #### Docker-CE Projects  
 - [Alpine _htop_](https://github.com/EarthWalkSoftware/docker-alpine-htop) - [earthwalksoftware/alpine-htop](https://hub.docker.com/r/earthwalksoftware/alpine-htop/)  
   + Linux htop for docker host in an Alpine Linux container.  An example of the use of Linux **PID Namespace** (*--pid=host*) virtualization.  
-- [Alpine LAMPS](https://github.com/EarthWalkSoftware/alpine-lamps/) - [earthwalksoftware/alpine-lamps](https://hub.docker.com/r/earthwalksoftware/alpine-lamps/)  
+- [Alpine LAMPS](https://github.com/EarthWalkSoftware/docker-alpine-LAMPS) - [earthwalksoftware/alpine-lamps](https://hub.docker.com/r/earthwalksoftware/alpine-lamps/)  
   + A quick and reliable way to install LAMPS systems using Docker containers.  
 - [Alpine NGINX Experimental](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental) - [earthwalksoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
   + Based on the latest NGINX mainline version in an Alpine Linux edge docker image.  
