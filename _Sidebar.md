@@ -1,8 +1,8 @@
-[Home](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki)  
+[EarthWalk Software Wiki](https://github.com/EarthWalkSoftware/earthwalksoftware.github.io/wiki)  
 
 ____  
 
-#### Docker Projects  
+#### Docker Images  
 
 **Alpine htop**  
   [docker](https://hub.docker.com/r/earthwalksoftware/alpine-htop/) | [git](https://github.com/EarthWalkSoftware/docker-alpine-htop)  
