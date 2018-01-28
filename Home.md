@@ -1,10 +1,8 @@
-# [EarthWalk Software](https://earthwalksoftware.github.io/)  
-
-The format of the links presented below is  
+### [EarthWalk Software](https://earthwalksoftware.github.io/)  
+____
+The links given below are presented in the following format:  
 
     <GitHub Project URL> - <DockerHub Project URL>  
-
-The following **EarthWalk Software Wiki** pages are available:  
 ____  
 #### Docker-CE Projects  
 - [Alpine _htop_](https://github.com/EarthWalkSoftware/docker-alpine-htop) - [earthwalksoftware/alpine-htop](https://hub.docker.com/r/earthwalksoftware/alpine-htop/)  
