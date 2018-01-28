@@ -5,12 +5,11 @@ ____
 - [Alpine htop](https://hub.docker.com/r/earthwalksoftware/alpine-htop/)  
 - [Alpine LAMPS](https://hub.docker.com/r/earthwalksoftware/alpine-lamps/)  
 - [Alpine NGINX](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
+- [Alpine Registry SSL](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
 - [Alpine SVN](https://hub.docker.com/r/earthwalksoftware/alpine-svn/)  
 
 - [Debian Base](https://hub.docker.com/r/earthwalksoftware/debian-base/)  
 - [Debian Base GUI](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/)  
-
-- [Docker Registry SSL](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
 
 - [Kaptain Debian](https://hub.docker.com/r/earthwalksoftware/kaptain-debian/)  
 ____  
