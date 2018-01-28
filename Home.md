@@ -2,7 +2,7 @@
 
 The format of the links presented below is  
 
-    <GitHub Project URL> - <Docker Hub Project URL>  
+    <GitHub Project URL> - <DockerHub Project URL>  
 
 The following **EarthWalk Software Wiki** pages are available:  
 ____  
