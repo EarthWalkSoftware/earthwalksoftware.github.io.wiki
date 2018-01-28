@@ -13,6 +13,8 @@ ____
   + A quick and reliable way to install LAMPS systems using Docker containers.  
 - [Alpine NGINX Experimental](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental) - [earthwalksoftware/alpine-nginx](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)  
   + Based on the latest NGINX mainline version in an Alpine Linux edge docker image.  
+- [Alpine Registry SSL](https://github.com/EarthWalkSoftware/alpine-registry-ssl) - [earthwalksoftware/docker-registry-ssl](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
+  + Implements an interactive console-based ssl certificate generator for use with *docker registry* using *openssl*.  
 - [Alpine SVN](https://github.com/EarthWalkSoftware/alpine-svn/) - [earthwalksoftware/alpine-svn](https://hub.docker.com/r/earthwalksoftware/alpine-svn/)  
   + AlpineLinux + Subversion + Apache 2 + WebDav  
 ____  
@@ -20,9 +22,6 @@ ____
   + A **Debian 9** docker image with supervisor and init.
 - [Debian Base Gui](https://github.com/EarthWalkSoftware/debian-base-gui/) - [earthwalksoftware/debian-base-gui](https://hub.docker.com/r/earthwalksoftware/debian-base-gui/)    
   + Builds upon **earthwalksoftware/debian-base** to create a basic X11 framework to run gui dialogs on the docker host display.  
-____  
-- [Docker Registry SSL](https://github.com/EarthWalkSoftware/docker-registry-ssl/) - [earthwalksoftware/docker-registry-ssl](https://hub.docker.com/r/earthwalksoftware/docker-registry-ssl/)  
-  + Implements an interactive console-based ssl certificate generator for use with *docker registry* using *openssl*.  
 ____  
 - [Kaptain Debian](https://github.com/EarthWalkSoftware/kaptain-debian/) - [earthwalksoftware/kaptain-debian](https://hub.docker.com/r/earthwalksoftware/kaptain-debian/)  
   + Creates a docker container from the debian-base-gui image and Kaptain, a graphical front-end tool for creating dialog interfaces for command-line programs.
